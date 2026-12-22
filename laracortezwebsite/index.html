@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lara Cortez</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Lara Cortez Logo">
+            <h1>Lara Cortez</h1>
+        </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="videos/videoportfolio.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1>Lara Cortez</h1>
+            <p>
+                Skilled artist with a love for creating digital art, animation, streaming, and connecting with my audience through my creative endeavors.
+            </p>
+            <a href="#portfolio" class="button">View My Portfolio</a> 
+        </div>
+    </section>
+
+    <section class="section" id="portfolio">
+        <h1 class="page-title">My Portfolio</h1>
+        <p class="page-subtitle">Check out my latest art pieces, animations, comics and more!</p>
+
+        <div class="projects-grid">
+            <div class="project-showcase">
+                <a href="https://youtu.be/dQw4w9WgXcQ?si=UMw00Qck_hugNShL" target="_blank" rel="noopener">
+                    <img src="images/placeholder1.png" alt="Project #1" class="project-media">
+                </a>
+                <div class="project-info">
+                    <h2>"Et tu, Placeholder?"</h2>
+                    <p>A placeholder description for this project.</p>
+                    <a href="https://youtu.be/dQw4w9WgXcQ?si=UMw00Qck_hugNShL" target="_blank" rel="noopener" class="button">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-showcase">
+                <a href="https://youtu.be/dQw4w9WgXcQ?si=UMw00Qck_hugNShL" target="_blank" rel="noopener">
+                    <img src="images/placeholder2.png" alt="Project #2" class="project-media">
+                </a>
+                <div class="project-info">
+                    <h2>"Et tu, Sequel?"</h2>
+                    <p>A placeholder description for this project.</p>
+                    <a href="https://youtu.be/dQw4w9WgXcQ?si=UMw00Qck_hugNShL" target="_blank" rel="noopener" class="button">View Project</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <h1 class="page-title">Social Media</h1>
+        <p class="page-subtitle">Connect and reach out on my social media!</p>
+        <div class="social-grid">
+            <div class="social-row">
+                <a href="https://www.youtube.com/@HyperrealLee_" target="_blank" rel="noopener" class="social-card">
+                    <img src="images/youtube.png" alt="YouTube">
+                    <span>YouTube</span>
+                </a>
+
+                <a href="https://x.com/Yukepike" target="_blank" rel="noopener" class="social-card">
+                    <img src="images/twitter.png" alt="Twitter">
+                    <span>Twitter</span>
+                </a>
+
+                <a href="https://www.instagram.com/hyperreallee/" target="_blank" rel="noopener" class="social-card">
+                    <img src="images/instagram.png" alt="Instagram">
+                    <span>Instagram</span>
+                </a>
+            </div>
+
+            <div class="social-row">
+                <a href="https://www.tiktok.com/@yusekekira1" target="_blank" rel="noopener" class="social-card">
+                    <img src="images/tiktok.png" alt="TikTok">
+                    <span>TikTok</span>
+                </a>
+
+                <a href="https://www.twitch.tv/soapyuy" target="_blank" rel="noopener" class="social-card">
+                    <img src="images/twitch.png" alt="Twitch">
+                    <span>Twitch</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const navLinks = document.querySelectorAll("nav a");
+    const sections = document.querySelectorAll("main > section[id]");
+
+    function setActiveSection(sectionId) {
+        navLinks.forEach((link) => {
+            const isActive = link.getAttribute("href") === `#${sectionId}`;
+            link.classList.toggle("active", isActive);
+        });
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            setActiveSection(link.getAttribute("href").slice(1));
+        });
+    });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                setActiveSection(entry.target.id);
+            }
+        });
+    }, { rootMargin: "-35% 0px -55%" });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+    setActiveSection("home");
+</script>
+
+<footer>
+    <p>© 2026 Lara Cortez. All rights reserved.</p>
+    <p>Website by <a href="https://spinosaurusinteractive.com" target="_blank" rel="noopener noreferrer">Spinosaurus Interactive, LLC.</a></p>
+</footer>
+
+</body>
+</html>
